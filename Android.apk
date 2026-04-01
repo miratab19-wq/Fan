@@ -1,0 +1,59 @@
+
+App.js
+
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
+
+export default function App() {
+  const [messages, setMessages] = useState([{ role: 'ai', text: 'Welcome to Fantasia Free Android ✨' }]);
+  const [input, setInput] = useState('');
+
+  const sendMessage = () => {
+    if (!input.trim()) return;
+    setMessages(prev => [...prev, { role: 'user', text: input }, { role: 'ai', text: `The story continues: ${input}` }]);
+    setInput('');
+  };
+
+  return null;
+}
+
+package.json
+
+{
+  "name": "fantasia-free",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "dependencies": {
+    "expo": "~51.0.0",
+    "react": "18.2.0",
+    "react-native": "0.74.0"
+  }
+}
+
+app.json
+
+{
+  "expo": {
+    "name": "Fantasia Free",
+    "slug": "fantasia-free",
+    "android": {
+      "package": "com.fantasia.free"
+    }
+  }
+}
+
+.github/workflows/android.yml
+
+name: Android APK
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g eas-cli
+      - run: npm install
+      - run: eas build -p android --profile preview --non-interactive
